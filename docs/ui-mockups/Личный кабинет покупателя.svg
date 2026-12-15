@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+  <rect width="1440" height="72" fill="#0F172A"/>
+  <text x="32" y="44" fill="#FFFFFF" font-family="Arial" font-size="20" font-weight="bold">Мультимодальная доставка</text>
+
+  <rect x="0" y="72" width="240" height="828" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <g font-family="Arial" font-size="14" fill="#334155">
+    <text x="24" y="116">Профиль</text>
+    <text x="24" y="156">Заказы</text>
+    <text x="24" y="196">Адреса</text>
+    <text x="24" y="236">Настройки</text>
+  </g>
+
+  <text x="280" y="120" fill="#0F172A" font-family="Arial" font-size="26" font-weight="bold">История заказов</text>
+
+  <rect x="280" y="160" width="1100" height="180" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="304" y="196" fill="#0F172A" font-family="Arial" font-size="16" font-weight="bold">Заказ #1024 — Доставлен</text>
+  <text x="304" y="224" fill="#64748B" font-family="Arial" font-size="14">Мультимодальная доставка: наземный → зимник → дрон</text>
+  <g font-family="Arial" font-size="13" fill="#334155">
+    <rect x="304" y="260" width="220" height="40" rx="8" fill="#DCFCE7"/>
+    <text x="332" y="285">Этап 1: Наземный ✓</text>
+    <rect x="544" y="260" width="220" height="40" rx="8" fill="#DCFCE7"/>
+    <text x="572" y="285">Этап 2: Зимник ✓</text>
+    <rect x="784" y="260" width="220" height="40" rx="8" fill="#FEF9C3"/>
+    <text x="812" y="285">Этап 3: Дрон (в пути)</text>
+  </g>
+
+  <rect x="280" y="360" width="1100" height="120" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="304" y="396" fill="#0F172A" font-family="Arial" font-size="16" font-weight="bold">Заказ #1023 — Ожидает отправки</text>
+  <text x="304" y="424" fill="#64748B" font-family="Arial" font-size="14">Ожидается подтверждение оператора БАС</text>
+</svg>

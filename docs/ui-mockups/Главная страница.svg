@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+  <rect width="1440" height="72" fill="#0F172A"/>
+  <text x="32" y="44" fill="#FFFFFF" font-family="Arial" font-size="20" font-weight="bold">Мультимодальная доставка</text>
+  <rect x="520" y="18" width="420" height="36" rx="8" fill="#1E293B"/>
+  <text x="540" y="42" fill="#94A3B8" font-family="Arial" font-size="14">Поиск товаров...</text>
+  <rect x="1060" y="18" width="120" height="36" rx="8" fill="#2563EB"/>
+  <text x="1088" y="42" fill="#FFFFFF" font-family="Arial" font-size="14">Корзина (2)</text>
+  <rect x="1200" y="18" width="120" height="36" rx="8" fill="#1E293B"/>
+  <text x="1228" y="42" fill="#FFFFFF" font-family="Arial" font-size="14">Войти</text>
+
+  <text x="32" y="120" fill="#0F172A" font-family="Arial" font-size="28" font-weight="bold">Категории</text>
+  <g font-family="Arial" font-size="14" fill="#334155">
+    <rect x="32" y="140" width="160" height="48" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="76" y="169">Продукты</text>
+    <rect x="208" y="140" width="160" height="48" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="252" y="169">Одежда</text>
+    <rect x="384" y="140" width="160" height="48" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="428" y="169">Техника</text>
+    <rect x="560" y="140" width="160" height="48" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="604" y="169">Аптеки</text>
+    <rect x="736" y="140" width="160" height="48" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="780" y="169">Для дома</text>
+  </g>
+
+  <text x="32" y="240" fill="#0F172A" font-family="Arial" font-size="24" font-weight="bold">Популярные товары</text>
+  <g>
+    <rect x="32" y="260" width="260" height="340" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="32" y="260" width="260" height="160" rx="12" fill="#E2E8F0"/>
+    <text x="48" y="444" fill="#0F172A" font-family="Arial" font-size="16" font-weight="bold">Товар 1</text>
+    <text x="48" y="470" fill="#64748B" font-family="Arial" font-size="14">Описание товара</text>
+    <text x="48" y="510" fill="#2563EB" font-family="Arial" font-size="18" font-weight="bold">1 290 ₽</text>
+    <rect x="48" y="540" width="228" height="40" rx="8" fill="#2563EB"/>
+    <text x="140" y="566" fill="#FFFFFF" font-family="Arial" font-size="14">Купить</text>
+
+    <rect x="316" y="260" width="260" height="340" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="316" y="260" width="260" height="160" rx="12" fill="#E2E8F0"/>
+    <text x="332" y="444" fill="#0F172A" font-family="Arial" font-size="16" font-weight="bold">Товар 2</text>
+    <text x="332" y="470" fill="#64748B" font-family="Arial" font-size="14">Описание товара</text>
+    <text x="332" y="510" fill="#2563EB" font-family="Arial" font-size="18" font-weight="bold">2 490 ₽</text>
+    <rect x="332" y="540" width="228" height="40" rx="8" fill="#2563EB"/>
+    <text x="424" y="566" fill="#FFFFFF" font-family="Arial" font-size="14">Купить</text>
+
+    <rect x="600" y="260" width="260" height="340" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="600" y="260" width="260" height="160" rx="12" fill="#E2E8F0"/>
+    <text x="616" y="444" fill="#0F172A" font-family="Arial" font-size="16" font-weight="bold">Товар 3</text>
+    <text x="616" y="470" fill="#64748B" font-family="Arial" font-size="14">Описание товара</text>
+    <text x="616" y="510" fill="#2563EB" font-family="Arial" font-size="18" font-weight="bold">890 ₽</text>
+    <rect x="616" y="540" width="228" height="40" rx="8" fill="#2563EB"/>
+    <text x="708" y="566" fill="#FFFFFF" font-family="Arial" font-size="14">Купить</text>
+
+    <rect x="884" y="260" width="260" height="340" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="884" y="260" width="260" height="160" rx="12" fill="#E2E8F0"/>
+    <text x="900" y="444" fill="#0F172A" font-family="Arial" font-size="16" font-weight="bold">Товар 4</text>
+    <text x="900" y="470" fill="#64748B" font-family="Arial" font-size="14">Описание товара</text>
+    <text x="900" y="510" fill="#2563EB" font-family="Arial" font-size="18" font-weight="bold">3 190 ₽</text>
+    <rect x="900" y="540" width="228" height="40" rx="8" fill="#2563EB"/>
+    <text x="992" y="566" fill="#FFFFFF" font-family="Arial" font-size="14">Купить</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#F8FAFC"/>
+  <rect width="1920" height="72" fill="#0F172A"/>
+  <text x="32" y="44" fill="#FFFFFF" font-family="Arial" font-size="20" font-weight="bold">Оператор БАС</text>
+
+  <rect x="0" y="72" width="240" height="1008" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <g font-family="Arial" font-size="14" fill="#334155">
+    <text x="24" y="116">Задания</text>
+    <text x="24" y="156">Дроны</text>
+    <text x="24" y="196">Журнал полётов</text>
+    <text x="24" y="236">Настройки</text>
+  </g>
+
+  <text x="280" y="120" fill="#0F172A" font-family="Arial" font-size="26" font-weight="bold">Полётные задания</text>
+
+  <rect x="280" y="160" width="900" height="140" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="304" y="196" fill="#0F172A" font-family="Arial" font-size="16" font-weight="bold">Задание #F-201 — Маршрут А → Б</text>
+  <text x="304" y="224" fill="#64748B" font-family="Arial" font-size="14">Дрон: БАС-07 · Статус: выполняется</text>
+  <rect x="1000" y="184" width="160" height="36" rx="8" fill="#DBEAFE"/>
+  <text x="1040" y="208" fill="#2563EB" font-family="Arial" font-size="13">В полёте</text>
+
+  <rect x="280" y="320" width="900" height="140" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="304" y="356" fill="#0F172A" font-family="Arial" font-size="16" font-weight="bold">Задание #F-202 — Маршрут В → Г</text>
+  <text x="304" y="384" fill="#64748B" font-family="Arial" font-size="14">Дрон: БАС-03 · Статус: ожидает</text>
+  <rect x="1000" y="344" width="160" height="36" rx="8" fill="#FEF9C3"/>
+  <text x="1036" y="368" fill="#D97706" font-family="Arial" font-size="13">Ожидание</text>
+
+  <rect x="1220" y="160" width="660" height="360" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="1244" y="196" fill="#0F172A" font-family="Arial" font-size="16" font-weight="bold">Статус дронов</text>
+  <text x="1244" y="236" fill="#16A34A" font-family="Arial" font-size="14">БАС-07 — в полёте</text>
+  <text x="1244" y="268" fill="#16A34A" font-family="Arial" font-size="14">БАС-03 — доступен</text>
+  <text x="1244" y="300" fill="#64748B" font-family="Arial" font-size="14">БАС-11 — обслуживание</text>
+
+  <rect x="1220" y="540" width="660" height="480" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="1244" y="576" fill="#0F172A" font-family="Arial" font-size="16" font-weight="bold">Журнал полётов</text>
+  <text x="1244" y="616" fill="#334155" font-family="Arial" font-size="14">14:02 — F-201 — БАС-07 — вылет</text>
+  <text x="1244" y="648" fill="#334155" font-family="Arial" font-size="14">13:40 — F-200 — БАС-03 — завершено</text>
+  <text x="1244" y="680" fill="#334155" font-family="Arial" font-size="14">12:55 — F-199 — БАС-07 — завершено</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+  <rect width="1440" height="72" fill="#0F172A"/>
+  <text x="32" y="44" fill="#FFFFFF" font-family="Arial" font-size="20" font-weight="bold">Мультимодальная доставка</text>
+  <rect x="0" y="72" width="720" height="560" fill="#E2E8F0"/>
+  <text x="320" y="360" fill="#64748B" font-family="Arial" font-size="18">Галерея товара</text>
+
+  <text x="760" y="140" fill="#0F172A" font-family="Arial" font-size="28" font-weight="bold">Название товара</text>
+  <text x="760" y="180" fill="#64748B" font-family="Arial" font-size="16">Краткое описание и характеристики</text>
+  <text x="760" y="240" fill="#2563EB" font-family="Arial" font-size="32" font-weight="bold">2 490 ₽</text>
+  <rect x="760" y="280" width="260" height="48" rx="10" fill="#2563EB"/>
+  <text x="850" y="310" fill="#FFFFFF" font-family="Arial" font-size="16">Купить</text>
+
+  <rect x="760" y="360" width="600" height="220" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="784" y="400" fill="#0F172A" font-family="Arial" font-size="18" font-weight="bold">Доступные способы доставки</text>
+  <g font-family="Arial" font-size="14" fill="#334155">
+    <rect x="784" y="420" width="552" height="48" rx="8" fill="#F1F5F9"/>
+    <text x="804" y="450">Наземная доставка — 3–5 дней</text>
+    <rect x="784" y="480" width="552" height="48" rx="8" fill="#F1F5F9"/>
+    <text x="804" y="510">Зимник — 5–7 дней (сезонно)</text>
+    <rect x="784" y="540" width="552" height="48" rx="8" fill="#F1F5F9"/>
+    <text x="804" y="570">БАС (дрон) — 1–2 дня (при погоде)</text>
+  </g>
+</svg>

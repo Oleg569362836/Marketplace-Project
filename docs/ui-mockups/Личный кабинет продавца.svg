@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+  <rect width="1440" height="72" fill="#0F172A"/>
+  <text x="32" y="44" fill="#FFFFFF" font-family="Arial" font-size="20" font-weight="bold">Мультимодальная доставка</text>
+
+  <rect x="0" y="72" width="240" height="828" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <g font-family="Arial" font-size="14" fill="#334155">
+    <text x="24" y="116">Товары</text>
+    <text x="24" y="156">Заказы</text>
+    <text x="24" y="196">Аналитика</text>
+    <text x="24" y="236">Настройки</text>
+  </g>
+
+  <text x="280" y="120" fill="#0F172A" font-family="Arial" font-size="26" font-weight="bold">Управление товарами</text>
+  <rect x="1080" y="96" width="200" height="44" rx="8" fill="#2563EB"/>
+  <text x="1136" y="124" fill="#FFFFFF" font-family="Arial" font-size="14">Добавить товар</text>
+
+  <rect x="280" y="160" width="1100" height="52" fill="#E2E8F0"/>
+  <text x="304" y="192" fill="#334155" font-family="Arial" font-size="14" font-weight="bold">Товар</text>
+  <text x="700" y="192" fill="#334155" font-family="Arial" font-size="14" font-weight="bold">Вес, кг</text>
+  <text x="820" y="192" fill="#334155" font-family="Arial" font-size="14" font-weight="bold">Габариты, см</text>
+  <text x="1040" y="192" fill="#334155" font-family="Arial" font-size="14" font-weight="bold">Статус</text>
+
+  <rect x="280" y="212" width="1100" height="64" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="304" y="248" fill="#0F172A" font-family="Arial" font-size="14">Товар 1</text>
+  <text x="700" y="248" fill="#334155" font-family="Arial" font-size="14">2.5</text>
+  <text x="820" y="248" fill="#334155" font-family="Arial" font-size="14">30×20×10</text>
+  <text x="1040" y="248" fill="#16A34A" font-family="Arial" font-size="14">Активен</text>
+
+  <rect x="280" y="276" width="1100" height="64" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="304" y="312" fill="#0F172A" font-family="Arial" font-size="14">Товар 2</text>
+  <text x="700" y="312" fill="#334155" font-family="Arial" font-size="14">5.0</text>
+  <text x="820" y="312" fill="#334155" font-family="Arial" font-size="14">50×40×30</text>
+  <text x="1040" y="312" fill="#16A34A" font-family="Arial" font-size="14">Активен</text>
+
+  <rect x="280" y="340" width="1100" height="64" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="304" y="376" fill="#0F172A" font-family="Arial" font-size="14">Товар 3</text>
+  <text x="700" y="376" fill="#334155" font-family="Arial" font-size="14">1.2</text>
+  <text x="820" y="376" fill="#334155" font-family="Arial" font-size="14">20×15×10</text>
+  <text x="1040" y="376" fill="#D97706" font-family="Arial" font-size="14">На проверке</text>
+</svg>
