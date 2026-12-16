@@ -145,6 +145,102 @@ namespace DeliverySystem.Migrations
                     b.ToTable("DeliveryZones");
                 });
 
+            modelBuilder.Entity("DeliverySystem.Models.DroneFlight", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("ActualArrival")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ActualDeparture")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DroneId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("DroneRouteId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("OperatorId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("PlannedDeparture")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DroneRouteId");
+
+                    b.HasIndex("OperatorId");
+
+                    b.ToTable("DroneFlights");
+                });
+
+            modelBuilder.Entity("DeliverySystem.Models.DroneRoute", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DeliveryZoneId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("DistanceKm")
+                        .HasColumnType("REAL");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("MaxPayloadKg")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeliveryZoneId");
+
+                    b.ToTable("DroneRoutes");
+                });
+
+            modelBuilder.Entity("DeliverySystem.Models.GroundRoute", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DeliveryZoneId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("DistanceKm")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("EstimatedHours")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeliveryZoneId");
+
+                    b.ToTable("GroundRoutes");
+                });
+
             modelBuilder.Entity("DeliverySystem.Models.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -248,6 +344,67 @@ namespace DeliverySystem.Migrations
                     b.HasIndex("SellerId");
 
                     b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("DeliverySystem.Models.WeatherCondition", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DeliveryZoneId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsDroneFlightAllowed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("RecordedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("TemperatureC")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("VisibilityKm")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("WindSpeedMs")
+                        .HasColumnType("REAL");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeliveryZoneId");
+
+                    b.ToTable("WeatherConditions");
+                });
+
+            modelBuilder.Entity("DeliverySystem.Models.WinterRoad", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DeliveryZoneId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("MaxWeightKg")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DeliveryZoneId");
+
+                    b.ToTable("WinterRoads");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -382,6 +539,45 @@ namespace DeliverySystem.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("DeliverySystem.Models.DroneFlight", b =>
+                {
+                    b.HasOne("DeliverySystem.Models.DroneRoute", "DroneRoute")
+                        .WithMany()
+                        .HasForeignKey("DroneRouteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DeliverySystem.Models.ApplicationUser", "Operator")
+                        .WithMany()
+                        .HasForeignKey("OperatorId");
+
+                    b.Navigation("DroneRoute");
+
+                    b.Navigation("Operator");
+                });
+
+            modelBuilder.Entity("DeliverySystem.Models.DroneRoute", b =>
+                {
+                    b.HasOne("DeliverySystem.Models.DeliveryZone", "DeliveryZone")
+                        .WithMany()
+                        .HasForeignKey("DeliveryZoneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DeliveryZone");
+                });
+
+            modelBuilder.Entity("DeliverySystem.Models.GroundRoute", b =>
+                {
+                    b.HasOne("DeliverySystem.Models.DeliveryZone", "DeliveryZone")
+                        .WithMany()
+                        .HasForeignKey("DeliveryZoneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DeliveryZone");
+                });
+
             modelBuilder.Entity("DeliverySystem.Models.Order", b =>
                 {
                     b.HasOne("DeliverySystem.Models.DeliveryMethod", "DeliveryMethod")
@@ -433,6 +629,28 @@ namespace DeliverySystem.Migrations
                         .HasForeignKey("SellerId");
 
                     b.Navigation("Seller");
+                });
+
+            modelBuilder.Entity("DeliverySystem.Models.WeatherCondition", b =>
+                {
+                    b.HasOne("DeliverySystem.Models.DeliveryZone", "DeliveryZone")
+                        .WithMany()
+                        .HasForeignKey("DeliveryZoneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DeliveryZone");
+                });
+
+            modelBuilder.Entity("DeliverySystem.Models.WinterRoad", b =>
+                {
+                    b.HasOne("DeliverySystem.Models.DeliveryZone", "DeliveryZone")
+                        .WithMany()
+                        .HasForeignKey("DeliveryZoneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DeliveryZone");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
