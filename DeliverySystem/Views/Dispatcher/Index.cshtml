@@ -1,0 +1,85 @@
+@model List<DeliverySystem.Models.Order>
+@{
+    ViewData["Title"] = "Панель диспетчера логистики";
+    var zones = ViewBag.Zones as List<DeliverySystem.Models.DeliveryZone> ?? new();
+    var routes = ViewBag.Routes as List<DeliverySystem.Models.GroundRoute> ?? new();
+    var winterRoads = ViewBag.WinterRoads as List<DeliverySystem.Models.WinterRoad> ?? new();
+    var weather = ViewBag.Weather as List<DeliverySystem.Models.WeatherCondition> ?? new();
+}
+
+<div class="container mt-4">
+    <h1>Панель диспетчера логистики</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Погодные условия</h4>
+            <table class="table table-sm">
+                <thead><tr><th>Зона</th><th>Температура</th><th>Ветер, м/с</th><th>Видимость, км</th><th>БАС</th></tr></thead>
+                <tbody>
+                    @foreach (var w in weather)
+                    {
+                        <tr>
+                            <td>@w.DeliveryZone?.Name</td>
+                            <td>@w.TemperatureC °C</td>
+                            <td>@w.WindSpeedMs</td>
+                            <td>@w.VisibilityKm</td>
+                            <td>@(w.IsDroneFlightAllowed ? "✅ Разрешено" : "❌ Запрещено")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-6">
+            <h4>Статус зимников</h4>
+            <table class="table table-sm">
+                <thead><tr><th>Зимник</th><th>Зона</th><th>Статус</th><th>Макс. вес, кг</th></tr></thead>
+                <tbody>
+                    @foreach (var w in winterRoads)
+                    {
+                        <tr>
+                            <td>@w.Name</td>
+                            <td>@w.DeliveryZone?.Name</td>
+                            <td>@w.Status</td>
+                            <td>@w.MaxWeightKg</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h4>Карта маршрутов (наземные)</h4>
+    <table class="table table-sm">
+        <thead><tr><th>Маршрут</th><th>Зона</th><th>Дистанция, км</th><th>Время, ч</th><th>Активен</th></tr></thead>
+        <tbody>
+            @foreach (var r in routes)
+            {
+                <tr>
+                    <td>@r.Name</td>
+                    <td>@r.DeliveryZone?.Name</td>
+                    <td>@r.DistanceKm</td>
+                    <td>@r.EstimatedHours</td>
+                    <td>@(r.IsActive ? "Да" : "Нет")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>Очередь доставки (последние заказы)</h4>
+    <table class="table table-sm">
+        <thead><tr><th>#</th><th>Дата</th><th>Способ доставки</th><th>Статус</th><th>Сумма</th></tr></thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>@o.Id</td>
+                    <td>@o.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@o.DeliveryMethod?.Name</td>
+                    <td>@o.Status</td>
+                    <td>@o.TotalAmount.ToString("N0") ₽</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

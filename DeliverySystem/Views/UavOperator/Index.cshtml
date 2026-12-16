@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = "Панель оператора БАС";
+    var routes = ViewBag.Routes as List<DeliverySystem.Models.DroneRoute> ?? new();
+    var flights = ViewBag.Flights as List<DeliverySystem.Models.DroneFlight> ?? new();
+}
+
+<div class="container mt-4">
+    <h1>Панель оператора БАС</h1>
+
+    <div class="card mb-4">
+        <div class="card-header">Создать полётное задание</div>
+        <div class="card-body">
+            <form method="post" asp-action="Create" class="row g-2">
+                <div class="col-md-4">
+                    <select name="droneRouteId" class="form-select" required>
+                        <option value="">— Маршрут —</option>
+                        @foreach (var r in routes)
+                        {
+                            <option value="@r.Id">@r.Name (@r.DeliveryZone?.Name)</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input name="droneId" class="form-control" placeholder="ID дрона (напр. БАС-07)" required />
+                </div>
+                <div class="col-md-3">
+                    <input name="plannedDeparture" type="datetime-local" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Создать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h4>Полётные задания</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Маршрут</th>
+                <th>Дрон</th>
+                <th>Плановый вылет</th>
+                <th>Статус</th>
+                <th>Оператор</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var f in flights)
+            {
+                <tr>
+                    <td>@f.Id</td>
+                    <td>@f.DroneRoute?.Name</td>
+                    <td>@f.DroneId</td>
+                    <td>@f.PlannedDeparture?.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@f.Status</td>
+                    <td>@(f.Operator?.Email ?? "—")</td>
+                    <td>
+                        @if (f.Status != "Завершён")
+                        {
+                            <form method="post" asp-action="Complete">
+                                <input type="hidden" name="id" value="@f.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-success">Завершить</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

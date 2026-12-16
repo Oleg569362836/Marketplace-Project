@@ -1,0 +1,69 @@
+@model List<DeliverySystem.Models.Product>
+@{
+    ViewData["Title"] = "Кабинет продавца";
+}
+
+<div class="container mt-4">
+    <h1>Кабинет продавца — управление товарами</h1>
+
+    <div class="card mb-4">
+        <div class="card-header">Добавить товар</div>
+        <div class="card-body">
+            <form method="post" asp-action="Create" class="row g-2">
+                <div class="col-md-3">
+                    <input name="Name" class="form-control" placeholder="Название" required />
+                </div>
+                <div class="col-md-3">
+                    <input name="Description" class="form-control" placeholder="Описание" />
+                </div>
+                <div class="col-md-1">
+                    <input name="Price" type="number" step="0.01" class="form-control" placeholder="Цена" required />
+                </div>
+                <div class="col-md-1">
+                    <input name="WeightKg" type="number" step="0.1" class="form-control" placeholder="Вес, кг" required />
+                </div>
+                <div class="col-md-1">
+                    <input name="LengthCm" type="number" class="form-control" placeholder="Длина" required />
+                </div>
+                <div class="col-md-1">
+                    <input name="WidthCm" type="number" class="form-control" placeholder="Ширина" required />
+                </div>
+                <div class="col-md-1">
+                    <input name="HeightCm" type="number" class="form-control" placeholder="Высота" required />
+                </div>
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-primary w-100">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Цена</th>
+                <th>Вес, кг</th>
+                <th>Габариты, см</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Name</td>
+                    <td>@p.Price.ToString("N0") ₽</td>
+                    <td>@p.WeightKg</td>
+                    <td>@p.LengthCm×@p.WidthCm×@p.HeightCm</td>
+                    <td>
+                        <form method="post" asp-action="Delete">
+                            <input type="hidden" name="id" value="@p.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
