@@ -19,6 +19,7 @@ namespace DeliverySystem.Data
         public static async Task InitializeAsync(IServiceProvider services)
         {
             var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+            var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
             var db = services.GetRequiredService<AppDbContext>();
 
             // Роли
@@ -28,6 +29,22 @@ namespace DeliverySystem.Data
                 {
                     await roleManager.CreateAsync(new IdentityRole(role));
                 }
+            }
+
+            // Тестовый покупатель
+            const string buyerEmail = "buyer@example.com";
+            if (await userManager.FindByEmailAsync(buyerEmail) == null)
+            {
+                var buyer = new ApplicationUser
+                {
+                    UserName = buyerEmail,
+                    Email = buyerEmail,
+                    EmailConfirmed = true,
+                    FullName = "Тестовый покупатель",
+                    RoleType = "Покупатель"
+                };
+                await userManager.CreateAsync(buyer, "Buyer123!");
+                await userManager.AddToRoleAsync(buyer, "Покупатель");
             }
 
             // Зоны доставки
@@ -53,7 +70,7 @@ namespace DeliverySystem.Data
                 await db.SaveChangesAsync();
             }
 
-            // Категории/товары (категорию имитируем через Description)
+            // Товары
             if (!await db.Products.AnyAsync())
             {
                 db.Products.AddRange(

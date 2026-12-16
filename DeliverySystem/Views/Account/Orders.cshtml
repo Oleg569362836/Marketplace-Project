@@ -1,0 +1,44 @@
+@model List<DeliverySystem.Models.Order>
+@{
+    ViewData["Title"] = "Мои заказы";
+}
+
+<div class="container mt-4">
+    <h1>История заказов</h1>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">Заказов пока нет. <a href="/Shop">Перейти к покупкам</a></p>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card mb-3">
+                <div class="card-header d-flex justify-content-between">
+                    <span>Заказ #@order.Id — @order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                    <span class="badge bg-primary">@order.Status</span>
+                </div>
+                <div class="card-body">
+                    <p>Способ доставки: <strong>@order.DeliveryMethod?.Name</strong></p>
+                    <p>Сумма: <strong>@order.TotalAmount.ToString("N0") ₽</strong></p>
+
+                    <h6>Этапы мультимодальной доставки:</h6>
+                    <ul>
+                        <li>@(order.Status == "Новый" ? "🟡" : "🟢") Принят</li>
+                        <li>@(order.Status == "В пути" ? "🟡" : order.Status == "Доставлен" ? "🟢" : "⚪") В пути (@order.DeliveryMethod?.Type)</li>
+                        <li>@(order.Status == "Доставлен" ? "🟢" : "⚪") Доставлен</li>
+                    </ul>
+
+                    <h6>Товары:</h6>
+                    <ul>
+                        @foreach (var item in order.Items)
+                        {
+                            <li>@item.Product?.Name × @item.Quantity — @((item.UnitPrice * item.Quantity).ToString("N0")) ₽</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+    }
+</div>

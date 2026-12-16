@@ -26,6 +26,7 @@ namespace DeliverySystem.Services
             {
                 result.Add(new DeliveryOption
                 {
+                    MethodId = ground.Id,
                     MethodName = ground.Name,
                     MethodType = ground.Type,
                     EstimatedDaysMin = ground.EstimatedDaysMin,
@@ -41,6 +42,7 @@ namespace DeliverySystem.Services
                 bool available = isWinterSeason && zone.IsWinterRoadAvailable && winter.IsAvailable;
                 result.Add(new DeliveryOption
                 {
+                    MethodId = winter.Id,
                     MethodName = winter.Name,
                     MethodType = winter.Type,
                     EstimatedDaysMin = winter.EstimatedDaysMin,
@@ -60,6 +62,7 @@ namespace DeliverySystem.Services
 
                 result.Add(new DeliveryOption
                 {
+                    MethodId = drone.Id,
                     MethodName = drone.Name,
                     MethodType = drone.Type,
                     EstimatedDaysMin = drone.EstimatedDaysMin,
