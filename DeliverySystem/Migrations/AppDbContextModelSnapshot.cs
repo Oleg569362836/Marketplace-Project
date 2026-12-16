@@ -261,7 +261,7 @@ namespace DeliverySystem.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("TotalAmount")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -294,7 +294,7 @@ namespace DeliverySystem.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal>("UnitPrice")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
 
@@ -328,7 +328,7 @@ namespace DeliverySystem.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("SellerId")
                         .HasColumnType("TEXT");
@@ -549,7 +549,8 @@ namespace DeliverySystem.Migrations
 
                     b.HasOne("DeliverySystem.Models.ApplicationUser", "Operator")
                         .WithMany()
-                        .HasForeignKey("OperatorId");
+                        .HasForeignKey("OperatorId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("DroneRoute");
 
@@ -583,12 +584,13 @@ namespace DeliverySystem.Migrations
                     b.HasOne("DeliverySystem.Models.DeliveryMethod", "DeliveryMethod")
                         .WithMany("Orders")
                         .HasForeignKey("DeliveryMethodId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("DeliverySystem.Models.DeliveryZone", "DeliveryZone")
                         .WithMany()
-                        .HasForeignKey("DeliveryZoneId");
+                        .HasForeignKey("DeliveryZoneId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("DeliverySystem.Models.ApplicationUser", "User")
                         .WithMany()
@@ -614,7 +616,7 @@ namespace DeliverySystem.Migrations
                     b.HasOne("DeliverySystem.Models.Product", "Product")
                         .WithMany("OrderItems")
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Order");
@@ -626,7 +628,8 @@ namespace DeliverySystem.Migrations
                 {
                     b.HasOne("DeliverySystem.Models.ApplicationUser", "Seller")
                         .WithMany()
-                        .HasForeignKey("SellerId");
+                        .HasForeignKey("SellerId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Seller");
                 });
