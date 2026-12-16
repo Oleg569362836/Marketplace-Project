@@ -1,0 +1,55 @@
+@model List<DeliverySystem.Models.Product>
+@{
+    ViewData["Title"] = "Каталог";
+    string? search = ViewBag.Search as string;
+    decimal? minPrice = ViewBag.MinPrice as decimal?;
+    decimal? maxPrice = ViewBag.MaxPrice as decimal?;
+    string? sort = ViewBag.Sort as string;
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Каталог</h1>
+
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-3">
+            <input name="search" class="form-control" placeholder="Поиск..." value="@search" />
+        </div>
+        <div class="col-md-2">
+            <input name="minPrice" type="number" class="form-control" placeholder="Цена от" value="@minPrice" />
+        </div>
+        <div class="col-md-2">
+            <input name="maxPrice" type="number" class="form-control" placeholder="Цена до" value="@maxPrice" />
+        </div>
+        <div class="col-md-2">
+            <select name="sort" class="form-select">
+                <option value="">Сортировка</option>
+                <option value="price_asc" selected="@(sort == "price_asc")">Цена ↑</option>
+                <option value="price_desc" selected="@(sort == "price_desc")">Цена ↓</option>
+                <option value="name" selected="@(sort == "name")">По имени</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Найти</button>
+        </div>
+    </form>
+
+    <div class="row">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@p.Name</h5>
+                        <p class="card-text text-muted">@p.Description</p>
+                        <p class="card-text fw-bold text-primary">@p.Price.ToString("N0") ₽</p>
+                        <a href="/Shop/Product/@p.Id" class="btn btn-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (!Model.Any())
+        {
+            <p class="text-muted">Ничего не найдено</p>
+        }
+    </div>
+</div>

@@ -1,0 +1,47 @@
+@model DeliverySystem.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+    var deliveryMethods = ViewBag.DeliveryMethods as List<DeliverySystem.Services.DeliveryOption> ?? new();
+}
+
+<div class="container mt-4">
+    <h1>@Model.Name</h1>
+    <p class="text-muted">@Model.Description</p>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="bg-light d-flex align-items-center justify-content-center" style="height: 300px;">
+                <span class="text-muted">Галерея фото (placeholder)</span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <p class="fw-bold fs-3 text-primary">@Model.Price.ToString("N0") ₽</p>
+            <p>Вес: @Model.WeightKg кг</p>
+            <p>Габариты: @Model.LengthCm×@Model.WidthCm×@Model.HeightCm см</p>
+            <a href="/Cart/Add/@Model.Id" class="btn btn-primary btn-lg">Купить</a>
+
+            <h4 class="mt-4">Доступные способы доставки</h4>
+            <ul class="list-group">
+                @foreach (var m in deliveryMethods)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>@m.MethodName</strong> (@m.MethodType)<br />
+                            <small class="text-muted">@m.Reason</small>
+                        </div>
+                        <div>
+                            @if (m.IsAvailable)
+                            {
+                                <span class="badge bg-success">@m.EstimatedDaysMin–@m.EstimatedDaysMax дн.</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">недоступно</span>
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
