@@ -36,7 +36,7 @@
                         <td>@x.Product.Name</td>
                         <td>@x.Product.Price.ToString("N0") ₽</td>
                         <td>
-                            <form method="post" asp-action="Update" class="d-flex">
+                            <form data-cart-update class="d-flex">
                                 <input type="hidden" name="productId" value="@x.Product.Id" />
                                 <input type="number" name="quantity" value="@x.Quantity" min="1" class="form-control form-control-sm" style="width:80px" />
                                 <button type="submit" class="btn btn-sm btn-outline-secondary ms-2">OK</button>
@@ -44,10 +44,7 @@
                         </td>
                         <td>@((x.Product.Price * x.Quantity).ToString("N0")) ₽</td>
                         <td>
-                            <form method="post" asp-action="Remove">
-                                <input type="hidden" name="productId" value="@x.Product.Id" />
-                                <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
-                            </form>
+                            <button class="btn btn-sm btn-outline-danger" data-cart-remove="@x.Product.Id">Удалить</button>
                         </td>
                     </tr>
                 }
@@ -58,21 +55,60 @@
 
         <hr />
         <h4>Оформление заказа</h4>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Населённый пункт (зона доставки)</label>
+                <select id="delivery-zone-select" class="form-select">
+                    <option value="">— Выберите зону —</option>
+                    <option value="1">Центральный район</option>
+                    <option value="2">Северный посёлок</option>
+                    <option value="3">Отдалённый север</option>
+                    <option value="4">Труднодоступный район</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Зимний сезон</label>
+                <div class="form-check mt-2">
+                    <input id="is-winter-season" type="checkbox" class="form-check-input" checked />
+                    <label class="form-check-label" for="is-winter-season">Да</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Ветер, м/с</label>
+                <input id="wind-speed" type="number" class="form-control" value="5" min="0" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Видимость, км</label>
+                <input id="visibility" type="number" class="form-control" value="10" min="0" />
+            </div>
+        </div>
+
+        <h5>Доступные способы доставки</h5>
+        <div id="delivery-methods-container" class="list-group mb-3">
+            <div class="text-muted">Выберите населённый пункт, чтобы увидеть доступные способы доставки</div>
+        </div>
+
         <form method="post" asp-action="Checkout">
+            <input type="hidden" name="deliveryZoneId" id="delivery-zone-id" value="1" />
             <div class="mb-3">
                 <label class="form-label">Способ доставки</label>
-                <select name="deliveryMethodId" class="form-select">
+                <select name="deliveryMethodId" class="form-select" id="delivery-method-select">
                     @foreach (var d in deliveryOptions.Where(d => d.IsAvailable))
                     {
                         <option value="@d.MethodId">@d.MethodName — @d.EstimatedDaysMin–@d.EstimatedDaysMax дн. (@d.Reason)</option>
                     }
                 </select>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Зона доставки (ID)</label>
-                <input type="number" name="deliveryZoneId" class="form-control" value="1" min="1" />
-            </div>
             <button type="submit" class="btn btn-primary btn-lg">Оформить заказ</button>
         </form>
     }
 </div>
+
+@section Scripts {
+    <script>
+        document.getElementById('delivery-zone-select')?.addEventListener('change', function () {
+            document.getElementById('delivery-zone-id').value = this.value;
+        });
+    </script>
+}

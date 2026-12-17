@@ -62,6 +62,35 @@ namespace DeliverySystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        // AJAX-эндпоинты
+        [HttpPost]
+        public IActionResult AddAjax(int id)
+        {
+            _cart.Add(id);
+            return Ok();
+        }
+
+        [HttpPost]
+        public IActionResult RemoveAjax(int productId)
+        {
+            _cart.Remove(productId);
+            return Ok();
+        }
+
+        [HttpPost]
+        public IActionResult UpdateAjax(int productId, int quantity)
+        {
+            _cart.Update(productId, quantity);
+            return Ok();
+        }
+
+        [HttpGet]
+        public IActionResult Count()
+        {
+            var count = _cart.GetItems().Sum(i => i.Quantity);
+            return Content(count.ToString());
+        }
+
         [HttpPost]
         public async Task<IActionResult> Checkout(int deliveryMethodId, int deliveryZoneId)
         {

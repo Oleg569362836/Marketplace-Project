@@ -11,8 +11,9 @@
     <h1 class="mb-4">Каталог</h1>
 
     <form method="get" class="row g-3 mb-4">
-        <div class="col-md-3">
-            <input name="search" class="form-control" placeholder="Поиск..." value="@search" />
+        <div class="col-md-3 position-relative">
+            <input id="search-input" name="search" class="form-control" placeholder="Поиск..." value="@search" autocomplete="off" />
+            <div id="search-suggestions" class="list-group position-absolute w-100" style="z-index: 1000; display: none;"></div>
         </div>
         <div class="col-md-2">
             <input name="minPrice" type="number" class="form-control" placeholder="Цена от" value="@minPrice" />

@@ -18,7 +18,7 @@
             <p class="fw-bold fs-3 text-primary">@Model.Price.ToString("N0") ₽</p>
             <p>Вес: @Model.WeightKg кг</p>
             <p>Габариты: @Model.LengthCm×@Model.WidthCm×@Model.HeightCm см</p>
-            <a href="/Cart/Add/@Model.Id" class="btn btn-primary btn-lg">Купить</a>
+            <button class="btn btn-primary btn-lg" data-cart-add="@Model.Id">Купить</button>
 
             <h4 class="mt-4">Доступные способы доставки</h4>
             <ul class="list-group">

@@ -27,7 +27,7 @@
                         <h5 class="card-title">@p.Name</h5>
                         <p class="card-text text-muted">@p.Description</p>
                         <p class="card-text fw-bold text-primary">@p.Price.ToString("N0") ₽</p>
-                        <a href="/Shop/Product/@p.Id" class="btn btn-primary">Купить</a>
+                        <button class="btn btn-primary" data-cart-add="@p.Id">Купить</button>
                     </div>
                 </div>
             </div>
